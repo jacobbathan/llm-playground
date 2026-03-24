@@ -11,11 +11,10 @@ client = Anthropic(
 conversation_history = []
 
 def main():
-    print("Start conversation with claude!")
+    print("Start conversation with claude! Type 'exit' to quit the program.")
     while True:
         create_user_message()
         create_message()
-        continue
 
 def create_message():
     message = client.messages.create(
@@ -27,10 +26,11 @@ def create_message():
     print("Claude: " + response)
     claude_msg = { "role": "assistant", "content": response}
     conversation_history.append(claude_msg)
-    pass
 
 def create_user_message():
     msg = input(">> ")
+    if msg == "exit":
+        quit()
     message_dict = {"role": "user", "content": msg}
     conversation_history.append(message_dict)
     return message_dict
